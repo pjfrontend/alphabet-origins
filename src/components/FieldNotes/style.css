@@ -1,0 +1,62 @@
+.notes {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+.notes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+.note-card {
+  position: relative;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(228, 189, 98, 0.22);
+  background: linear-gradient(180deg, rgba(26, 38, 70, 0.55), rgba(17, 26, 51, 0.55));
+  overflow: hidden;
+}
+
+.note-card__num {
+  position: absolute;
+  top: -0.35rem;
+  right: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-400);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.note-card__kicker {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.note-card__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: var(--gold-300);
+}
+
+.note-card__body {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+@media (max-width: 900px) {
+  .notes__grid { grid-template-columns: 1fr; }
+}

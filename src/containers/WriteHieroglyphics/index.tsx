@@ -1,68 +1,65 @@
-import React, { useEffect, useState } from "react";
-import {Link} from "react-router-dom";
-import { connect } from "react-redux";
-import { LogogramType, StateType, Language } from '../../store/types'
-import { setSearch } from "../../store/actions";
-import './style.css';
+import { useMemo } from 'react'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import { setSearch } from '../../store/actions'
+import { toSlots } from '../../lib/transliterate'
+import { write } from '../../content'
+import { ScriptLine } from '../../components/ScriptLine'
+import './style.css'
 
-const translateText = (languageKey: Language, results: number[], logograms: LogogramType[]): React.ReactNode => {
-    return (results.map((result, idx) => {
-        const obj = logograms.find(x => x.id === result)
-        const letter = languageKey === Language.PHOEN || languageKey === Language.HIERO ? obj![languageKey] : obj![languageKey]![0]
-        return <div key={idx}><Link to={`/hieroglyphics/${obj!.id}`}>{letter}</Link></div>
-    })
-    )
+export const WriteHieroglyphics = () => {
+  const dispatch = useAppDispatch()
+  const letterMappings = useAppSelector((s) => s.letterMappings)
+  const logograms = useAppSelector((s) => s.logograms)
+  // The text lives in the store, so it survives hopping to a letter and back.
+  const search = useAppSelector((s) => s.search)
+
+  const slots = useMemo(() => toSlots(search, letterMappings), [search, letterMappings])
+
+  return (
+    <section className="write shell" aria-labelledby="write-title">
+      <p className="eyebrow">{write.eyebrow}</p>
+      <h1 id="write-title" className="section-title section-title--page">{write.title}</h1>
+      <p className="write__intro">{write.intro}</p>
+
+      <div className="write__input">
+        <label htmlFor="write-input" className="sr-only">Text to translate</label>
+        <input
+          id="write-input"
+          type="text"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={write.placeholder}
+          value={search}
+          onChange={(e) => dispatch(setSearch(e.target.value))}
+        />
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => dispatch(setSearch(''))}
+          disabled={search === ''}
+        >
+          Clear
+        </button>
+      </div>
+
+      <div className="write__examples" aria-label="Examples">
+        <span className="write__examples-label">Try</span>
+        {write.examples.map((example) => (
+          <button key={example} type="button" className="chip" onClick={() => dispatch(setSearch(example))}>
+            {example}
+          </button>
+        ))}
+      </div>
+
+      <div className="write__results" aria-live="polite">
+        <ScriptLine script="hieroglyph" slots={slots} logograms={logograms} large />
+        <ScriptLine script="phoenician" slots={slots} logograms={logograms} large />
+        <ScriptLine script="greek" slots={slots} logograms={logograms} />
+        <ScriptLine script="latin" slots={slots} logograms={logograms} />
+      </div>
+      {slots.length === 0 && <p className="write__empty">{write.empty}</p>}
+
+      <p className="disclaimer">{write.disclaimer}</p>
+    </section>
+  )
 }
-
-const mapDispatchToProps = {
-    setSearch
-}
-
-const mapStateToProps = (state: StateType) => {
-    const { letterMappings, logograms, search } = state
-    return { letterMappings, logograms, search }
-}
-
-export const WriteHieroglyphicsTemplate = ({ letterMappings, logograms, search, setSearch }: { letterMappings: Record<string, number>, logograms: LogogramType[], search: string, setSearch:any }) => {
-    const [searchTerm, setSearchTerm] = useState(search);
-    const s: number[] = []
-    const [searchResults, setSearchResults] = useState(s);
-    const handleChange = (event: React.InputHTMLAttributes<HTMLInputElement>) => {
-        setSearchTerm((event as any).target.value);
-    };
-    const clearSearch = () => {setSearchTerm('')}
-    useEffect(() => {
-        let results: number[] = []
-        const searchList = searchTerm.toLowerCase().split('')
-        searchList.forEach((letter: string) => {
-            Object.entries(letterMappings).find(
-                ([key, value]) => { 
-                    if (key === letter){ 
-                        results = [...results, value] 
-                    }
-                }
-            )
-        });
-        setSearchResults(results)
-        setSearch(searchTerm)
-    }, [searchTerm, letterMappings])
-
-    return (
-        <div className="search-container">
-            <p className="disclaimer">Disclaimer: This is a fun little gimmick, not an accurate representation of how Ancient Latin, Greek, Phoenician and Egyptian Hieroglyphics were written.</p>
-            <input
-                type="text"
-                placeholder="Search"
-                value={searchTerm}
-                onChange={handleChange}
-            />
-            <button onClick={clearSearch}>Clear Input</button>
-            <div className="search-results">HIEROGLYPHICS: <div className="letter-zoom">{translateText(Language.HIERO, searchResults, logograms)}</div></div>
-            <div className="search-results">PHOENICIAN: <div className="letter-zoom">{translateText(Language.PHOEN, searchResults, logograms)}</div></div>
-            <div className="search-results">GREEK: {translateText(Language.GREEK, searchResults, logograms)}</div>
-            <div className="search-results">LATIN: {translateText(Language.LATIN, searchResults, logograms)}</div>
-        </div>
-    );
-};
-
-export const WriteHieroglyphics = connect(mapStateToProps, mapDispatchToProps)(WriteHieroglyphicsTemplate);

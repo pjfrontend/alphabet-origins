@@ -1,7 +1,11 @@
-import { setId } from "./actions";
+import { setId, setSearch } from './actions'
 
-test("setId creates action correctly", () => {
-    const id = 2;
-    const result = setId(id);
-    expect(result.payload).toBe(id);
-});
+describe('actions', () => {
+  it('setId creates the action', () => {
+    expect(setId(2)).toEqual({ type: 'setId', payload: 2 })
+  })
+
+  it('setSearch creates the action', () => {
+    expect(setSearch('abc')).toEqual({ type: 'setSearch', payload: 'abc' })
+  })
+})

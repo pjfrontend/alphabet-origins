@@ -1,29 +1,28 @@
-.page-title {
-  margin: auto;
-}
-
 .App {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
-.etymology-info{
+.App > main {
+  flex: 1;
+  padding-bottom: 4rem;
+}
+
+.site-footer {
+  border-top: 1px solid rgba(228, 189, 98, 0.18);
+  padding: 1.6rem 0 2.4rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+.site-footer__fonts {
+  font-size: 0.9rem;
   font-style: italic;
-  font-size: 10px;
-}
-
-.link-container{
-  margin: auto;
-}
-
-.link-container a{
-  margin-right: 20px;
-  font-style: italic;
-}
-
-@media screen and (max-width: 480px) {
-  .page-title {
-    margin: auto;
-    font-size: 20px;
-  }
+  opacity: 0.8;
 }

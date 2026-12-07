@@ -1,37 +1,29 @@
-import React from 'react';
-import {
-  Switch,
-  Route,
-  Link,
-} from "react-router-dom";
-import '../../languages/languages.css';
+import { Route, Routes } from 'react-router-dom'
+import { footer } from '../../content'
+import { SiteHeader } from '../../components/SiteHeader'
 import { EtymologyPage } from '../EtymologyPage'
 import { WriteHieroglyphics } from '../WriteHieroglyphics'
-import './style.css';
+import './style.css'
 
-export const App = () => {
-  return (
-    <div className="App">
-      <h1 className="page-title">The Hieroglyphic Origins of the Greek and Latin Alphabets</h1>
-      <div className="link-container">
-        <Link to="/">Home</Link>
-        <Link to="/write">Write in Hieroglyphics and Phoenician</Link>
+export const App = () => (
+  <div className="App">
+    <SiteHeader />
+    <main>
+      <Routes>
+        <Route path="/write" element={<WriteHieroglyphics />} />
+        <Route path="/hieroglyphics/:id" element={<EtymologyPage />} />
+        <Route path="*" element={<EtymologyPage />} />
+      </Routes>
+    </main>
+    <footer className="site-footer">
+      <div className="shell">
+        <p>
+          {footer.source}{' '}
+          <a href={footer.sourceUrl} target="_blank" rel="noreferrer">{footer.sourceLabel}</a>{' '}
+          {footer.sourceSuffix}
+        </p>
+        <p className="site-footer__fonts">{footer.fonts}</p>
       </div>
-      <Switch>
-        <Route exact path="/write">
-          <WriteHieroglyphics />
-        </Route>
-        <Route exact path="/">
-          <EtymologyPage />
-        </Route>
-        <Route exact path="/hieroglyphics/:id">
-          <EtymologyPage />
-        </Route>
-        <Route path="*">
-          <EtymologyPage />
-        </Route>
-      </Switch>
-      <p className="etymology-info">Information taken from <a href="https://en.wikipedia.org/wiki/Phoenician_alphabet" target="_blank" rel="noreferrer"> Wikipedia's Phoenician Alphabet</a> page</p>
-    </div>
-  );
-}
+    </footer>
+  </div>
+)

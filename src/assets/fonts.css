@@ -1,0 +1,21 @@
+/*
+ * The glyph fonts are bundled with the app (the old gstatic "early access" URLs are gone),
+ * and unicode-range means the browser only downloads each one when it is actually needed.
+ */
+@font-face {
+  font-family: 'Noto Sans Egyptian Hieroglyphs';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/NotoSansEgyptianHieroglyphs-Regular.woff') format('woff');
+  unicode-range: U+13000-1342F, U+13430-1345F;
+}
+
+@font-face {
+  font-family: 'Noto Sans Phoenician';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/NotoSansPhoenician-Regular.ttf') format('truetype');
+  unicode-range: U+10900-1091F;
+}

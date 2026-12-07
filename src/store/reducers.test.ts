@@ -1,22 +1,21 @@
-import {rootReducer, initialState} from "./reducers"
-import { SET_ID } from "./constants"
-import { StateType, ActionType } from './types'
+import { rootReducer, initialState } from './reducers'
+import { setId, setSearch } from './actions'
+import type { ActionType } from './types'
 
-describe("rootReducer", () => {
-  it("set an ID", () => {
-    const expected = 2
-    const action:ActionType = { type: SET_ID, payload: expected }
-    const state:StateType = rootReducer(undefined, action)
-    
-
-    expect(state.id).toStrictEqual(expected)
+describe('rootReducer', () => {
+  it('returns the initial state', () => {
+    expect(rootReducer(undefined, { type: '@@init' } as unknown as ActionType)).toEqual(initialState)
   })
 
-  it("should return the initial state", () => {
-    const voidAction :ActionType = {
-      type: '',
-      payload:{}
-    }
-    expect(rootReducer(undefined, voidAction)).toEqual(initialState);
-  });
-});
+  it('sets an id', () => {
+    expect(rootReducer(undefined, setId(2)).id).toBe(2)
+  })
+
+  it('sets the search text', () => {
+    expect(rootReducer(undefined, setSearch('hello')).search).toBe('hello')
+  })
+
+  it('ships all 22 letters', () => {
+    expect(initialState.logograms).toHaveLength(22)
+  })
+})

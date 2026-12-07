@@ -1,9 +1,15 @@
 .divider {
-  font-size: 100px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-500);
+  opacity: 0.8;
 }
 
-@media screen and (max-width: 480px) {
+@media (max-width: 760px) {
   .divider {
-    display: none;
+    padding: 0.2rem 0;
+  }
+  .divider svg {
+    transform: rotate(90deg);
   }
 }

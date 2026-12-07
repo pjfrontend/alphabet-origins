@@ -1,3 +1,2 @@
-
-export const SET_ID = 'setId'
-export const SET_SEARCH = 'setSearch'
+export const SET_ID = 'setId' as const
+export const SET_SEARCH = 'setSearch' as const

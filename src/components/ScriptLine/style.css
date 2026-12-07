@@ -1,0 +1,82 @@
+.script-line {
+  --accent: var(--gold-400);
+  padding: 1rem 1.2rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(180deg, rgba(26, 38, 70, 0.6), rgba(17, 26, 51, 0.6));
+}
+
+.script-line--hieroglyph { --accent: var(--egypt); }
+.script-line--phoenician { --accent: var(--phoenicia); }
+.script-line--greek { --accent: var(--greece); }
+.script-line--latin { --accent: var(--rome); }
+
+.script-line__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.script-line__label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.script-line__era {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.script-line__glyphs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  min-height: 3.2rem;
+}
+
+.script-line__glyphs.is-large {
+  min-height: 5rem;
+}
+
+.script-line__empty {
+  color: var(--muted);
+  opacity: 0.4;
+  letter-spacing: 0.3em;
+}
+
+.script-line__word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.glyph-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15em;
+  padding: 0.05em 0.12em;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--accent);
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.is-large .glyph-chip {
+  font-size: clamp(3rem, 7vw, 4.2rem);
+}
+
+.glyph-chip:hover {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  transform: translateY(-2px);
+}

@@ -1,27 +1,28 @@
-import React from 'react';
-import { Link } from "react-router-dom";
-import { connect } from "react-redux";
-import { LogogramType, StateType } from '../../store/types';
-import './style.css';
+import { Link } from 'react-router-dom'
+import { useAppSelector } from '../../store/hooks'
+import './style.css'
 
-const mapStateToProps = (state: StateType) => {
-    const { logograms } = state
-    return { logograms }
-}
+/** The strip of 22 hieroglyphs that works as the letter picker. */
+export const HieroglyphicsHeader = ({ activeId }: { activeId: number }) => {
+  const logograms = useAppSelector((s) => s.logograms)
 
-export const HieroglyphicsTemplate = ({ logograms }: { logograms: LogogramType[] }) => {
-    const logogramComponents = logograms.map((logo, idx) => {
-        const linkTo = '/hieroglyphics/' + logo.id?.toString()
+  return (
+    <nav className="letter-grid" aria-label="Choose a letter">
+      {logograms.map((logo) => {
+        const active = logo.id === activeId
         return (
-            <Link key={idx} to={linkTo} className="hieroglyph-link">
-                <span className="hieroglyphics-span">{logo.hieroglyph}</span>
-            </Link>
+          <Link
+            key={logo.id}
+            to={`/hieroglyphics/${logo.id}`}
+            className={`letter-tile${active ? ' is-active' : ''}`}
+            aria-current={active ? 'true' : undefined}
+            aria-label={`${logo.name}, ${logo.meaning}`}
+          >
+            <span className="letter-tile__glyph glyph--hieroglyph" aria-hidden="true">{logo.hieroglyph}</span>
+            <span className="letter-tile__name" aria-hidden="true">{logo.name}</span>
+          </Link>
         )
-    })
-
-    return (
-        <div className="hieroglyphics-container">{logogramComponents}</div>
-    );
+      })}
+    </nav>
+  )
 }
-
-export const HieroglyphicsHeader = connect(mapStateToProps)(HieroglyphicsTemplate);

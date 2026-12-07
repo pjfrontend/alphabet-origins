@@ -1,6 +1,8 @@
-import { createStore } from "redux";
-import { rootReducer } from "./reducers";
+import { legacy_createStore as createStore } from 'redux'
+import { rootReducer } from './reducers'
 
-const store = createStore(rootReducer);
+// `legacy_createStore` is the same function as the old `createStore`, minus the
+// deprecation strikethrough. Swap to Redux Toolkit's configureStore if this grows.
+const store = createStore(rootReducer)
 
-export default store;
+export default store

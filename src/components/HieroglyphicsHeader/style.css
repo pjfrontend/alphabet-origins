@@ -1,35 +1,61 @@
-.hieroglyphics-span {
-  font-size: 40px;
-  margin: auto;
-  padding: 10px;
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.4rem;
 }
 
-.hieroglyphics-container {
+.letter-tile {
   display: flex;
-  flex-wrap: wrap;
-  width: 60%;
-  margin: 5% auto 5% auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.7rem 0.2rem 0.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(60, 195, 179, 0.25);
+  background: linear-gradient(180deg, var(--ink-700), var(--ink-800));
+  color: var(--egypt);
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.hieroglyph-link {
-  border: 1px solid #2d2e16;
-  margin: auto auto 2% auto;
-  border-radius: 20%;
-  background-color: #a5a84d;
+.letter-tile:hover {
+  text-decoration: none;
+  transform: translateY(-3px);
+  border-color: var(--egypt);
+  box-shadow: 0 12px 24px -14px rgba(60, 195, 179, 0.8);
 }
 
-@media screen and (max-width: 480px) {
-  .hieroglyphics-container {
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-  }
+.letter-tile__glyph {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  line-height: 1.15;
+}
 
-  .hieroglyph-link {
-    border-radius: 30%;
-  }
+.letter-tile__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-  .hieroglyphics-span {
-    font-size: 20px;
-  }
+.letter-tile.is-active {
+  border-color: var(--gold-400);
+  background: linear-gradient(180deg, #2b3a66, var(--ink-700));
+  box-shadow: 0 0 0 1px var(--gold-400), 0 14px 30px -12px rgba(228, 189, 98, 0.55);
+  color: var(--gold-300);
+}
+
+.letter-tile.is-active .letter-tile__name {
+  color: var(--gold-300);
+}
+
+@media (max-width: 900px) {
+  .letter-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .letter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
 }
