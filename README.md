@@ -1,6 +1,6 @@
 # Alphabet Origins
 
-### Check out the final product: https://philjonas.github.io/alphabet-origins/
+### Check out the final product: https://pjfrontend.github.io/alphabet-origins/
 
 Follow 22 letters from **Egyptian hieroglyph → Phoenician → Greek → Latin**.
 This project is a pared-down, visual version of the Wikipedia page on the
